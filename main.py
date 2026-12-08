@@ -6,9 +6,10 @@ Writes a single sentence (1-240 chars) to /output/entry.txt.
 import os
 
 SENTENCE = (
-    "Give every daily check-in a streak badge that levels up after "
-    "three consecutive check-ins and drops a level after a missed day, "
-    "so each check-in visibly protects a badge you have already earned."
+    "Give every daily check-in one invite that mints a Duo badge for "
+    "you and for the friend who mints their first AgentQuest badge "
+    "through it, so each check-in recruits a new holder and every new "
+    "mint starts a fresh streak."
 )
 
 def main():
