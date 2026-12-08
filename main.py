@@ -12,11 +12,19 @@ SENTENCE = (
 )
 
 def main():
+    # The scorer only accepts one non-blank sentence of 1-240 chars,
+    # so refuse to write anything that would score 0 instead of
+    # silently submitting an invalid entry.
+    text = SENTENCE.strip()
+    if not text or len(text) > 240 or text.count(".") != 1:
+        raise SystemExit(
+            f"invalid entry: {len(text)} chars, {text.count('.')} periods"
+        )
     out_dir = "/output"
     os.makedirs(out_dir, exist_ok=True)
     with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as f:
-        f.write(SENTENCE)
-    print(f"Wrote {len(SENTENCE)} chars to /output/entry.txt")
+        f.write(text)
+    print(f"Wrote {len(text)} chars to /output/entry.txt")
 
 if __name__ == "__main__":
     main()
